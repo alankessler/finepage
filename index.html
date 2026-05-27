@@ -90,18 +90,23 @@
 
   const fmt = n => "$" + n.toLocaleString("en-US");
 
-  const d1 = daysSince(3, 18);
-  const d2 = daysSince(4, 18);
-  const a1 = d1 * 500;
-  const a2 = d2 * 500;
+  function update() {
+    const d1 = daysSince(3, 18);
+    const d2 = daysSince(4, 18);
+    const a1 = d1 * 500;
+    const a2 = d2 * 500;
 
-  document.getElementById("days1").textContent = d1 + " days";
-  document.getElementById("days2").textContent = d2 + " days";
-  document.getElementById("d1Label").textContent = d1;
-  document.getElementById("d2Label").textContent = d2;
-  document.getElementById("amt1").textContent = fmt(a1);
-  document.getElementById("amt2").textContent = fmt(a2);
-  document.getElementById("total").textContent = fmt(a1 + a2);
+    document.getElementById("days1").textContent = d1 + " days";
+    document.getElementById("days2").textContent = d2 + " days";
+    document.getElementById("d1Label").textContent = d1;
+    document.getElementById("d2Label").textContent = d2;
+    document.getElementById("amt1").textContent = fmt(a1);
+    document.getElementById("amt2").textContent = fmt(a2);
+    document.getElementById("total").textContent = fmt(a1 + a2);
+  }
+
+  update();
+  setInterval(update, 60 * 1000);
 </script>
 </body>
 </html>
