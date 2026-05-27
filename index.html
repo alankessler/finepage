@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Fine Calculator</title>
+<style>
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #f4f4f4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    color: #222;
+  }
+  .card {
+    background: #fff;
+    padding: 2rem 2.5rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    min-width: 360px;
+  }
+  h1 {
+    font-size: 1.25rem;
+    margin: 0 0 1.25rem;
+    color: #444;
+  }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #eee;
+  }
+  .row:last-child {
+    border-bottom: none;
+    font-weight: bold;
+    font-size: 1.15rem;
+    padding-top: 1rem;
+    margin-top: 0.5rem;
+    border-top: 2px solid #333;
+  }
+  .label { color: #555; }
+  .value { font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>Fine Calculator</h1>
+    <div class="row">
+      <span class="label">Days since March 18:</span>
+      <span class="value" id="days1">— days</span>
+    </div>
+    <div class="row">
+      <span class="label">Days since April 18:</span>
+      <span class="value" id="days2">— days</span>
+    </div>
+    <div class="row">
+      <span class="label"><span id="d1Label">x1</span> days × $500 =</span>
+      <span class="value" id="amt1">$—</span>
+    </div>
+    <div class="row">
+      <span class="label"><span id="d2Label">x2</span> days × $500 =</span>
+      <span class="value" id="amt2">$—</span>
+    </div>
+    <div class="row">
+      <span class="label">Total:</span>
+      <span class="value" id="total">$—</span>
+    </div>
+  </div>
+
+<script>
+  function pacificYMD() {
+    const parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/Los_Angeles",
+      year: "numeric", month: "2-digit", day: "2-digit"
+    }).formatToParts(new Date());
+    const get = t => parseInt(parts.find(p => p.type === t).value, 10);
+    return { y: get("year"), m: get("month"), d: get("day") };
+  }
+
+  function daysSince(month, day) {
+    const today = pacificYMD();
+    const todayUTC = Date.UTC(today.y, today.m - 1, today.d);
+    let startYear = today.y;
+    let startUTC = Date.UTC(startYear, month - 1, day);
+    if (startUTC > todayUTC) startUTC = Date.UTC(startYear - 1, month - 1, day);
+    return Math.floor((todayUTC - startUTC) / (1000 * 60 * 60 * 24));
+  }
+
+  const fmt = n => "$" + n.toLocaleString("en-US");
+
+  const d1 = daysSince(3, 18);
+  const d2 = daysSince(4, 18);
+  const a1 = d1 * 500;
+  const a2 = d2 * 500;
+
+  document.getElementById("days1").textContent = d1 + " days";
+  document.getElementById("days2").textContent = d2 + " days";
+  document.getElementById("d1Label").textContent = d1;
+  document.getElementById("d2Label").textContent = d2;
+  document.getElementById("amt1").textContent = fmt(a1);
+  document.getElementById("amt2").textContent = fmt(a2);
+  document.getElementById("total").textContent = fmt(a1 + a2);
+</script>
+</body>
+</html>
